@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://GF_Grass_01/GF_Grass_01.res" id="1_l4ibt"]
+
+[node name="GF_Grass_01" type="MeshInstance3D" unique_id=682904257]
+cast_shadow = 2
+visibility_range_end = 27.0
+mesh = ExtResource("1_l4ibt")

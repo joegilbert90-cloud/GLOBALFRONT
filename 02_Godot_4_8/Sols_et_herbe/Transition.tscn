@@ -1,0 +1,59 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Shader" path="res://Transition.gdshader" id="1_mix"]
+[ext_resource type="Texture2D" path="res://GF_Ground_01/GF_Ground_01_Albedo.png" id="terre_col"]
+[ext_resource type="Texture2D" path="res://GF_Ground_01/GF_Ground_01_NormalGL.png" id="terre_n"]
+[ext_resource type="Texture2D" path="res://GF_Ground_01/GF_Ground_01_ORM.png" id="terre_orm"]
+[ext_resource type="Texture2D" path="res://GF_Ground_02/GF_Ground_02_Albedo.png" id="herbe_col"]
+[ext_resource type="Texture2D" path="res://GF_Ground_02/GF_Ground_02_NormalGL.png" id="herbe_n"]
+[ext_resource type="Texture2D" path="res://GF_Ground_02/GF_Ground_02_ORM.png" id="herbe_orm"]
+
+[sub_resource type="ShaderMaterial" id="Mix"]
+shader = ExtResource("1_mix")
+shader_parameter/terre_col = ExtResource("terre_col")
+shader_parameter/terre_n = ExtResource("terre_n")
+shader_parameter/terre_orm = ExtResource("terre_orm")
+shader_parameter/herbe_col = ExtResource("herbe_col")
+shader_parameter/herbe_n = ExtResource("herbe_n")
+shader_parameter/herbe_orm = ExtResource("herbe_orm")
+
+[sub_resource type="Environment" id="Environment_dull"]
+background_mode = 1
+background_color = Color(0.22, 0.25, 0.29, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.89, 0.927, 0.99, 1)
+ambient_light_energy = 0.61
+tonemap_mode = 0
+
+[sub_resource type="PlaneMesh" id="Tile4m"]
+material = SubResource("Mix")
+size = Vector2(12, 12)
+
+[node name="Controle" type="Node3D"]
+
+[node name="Ciel" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_dull")
+
+[node name="Jour" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-37, -58, 0)
+light_color = Color(0.975, 0.977, 1.0, 1)
+light_energy = 1.65
+light_angular_distance = 11.0
+
+
+[node name="Sol" type="MeshInstance3D" parent="."]
+mesh = SubResource("Tile4m")
+cast_shadow = 0
+
+[node name="Transition" type="Camera3D" parent="."]
+position = Vector3(0.625, 2.7, 2.16)
+rotation_degrees = Vector3(-50.2, 16.1, 0)
+fov = 42.0
+current = true
+
+[node name="RTS" type="Camera3D" parent="."]
+position = Vector3(8.660254, 8.660254, 8.660254)
+rotation_degrees = Vector3(-35.26439, 45, 0)
+projection = 1
+size = 5.25
+

@@ -1,0 +1,61 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://GF_Birch_01/GF_Birch_01.tscn" id="1_tree"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.19, 0.23, 0.255, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.88, 0.91, 1, 1)
+ambient_light_energy = 0.43
+tonemap_mode = 2
+tonemap_exposure = 1.02
+tonemap_white = 4.0
+
+[sub_resource type="Shader" id="Backdrop"]
+code = "shader_type spatial;
+void fragment() {
+ float r = length((INV_VIEW_MATRIX * vec4(VERTEX,1.0)).xz);
+ float fade = smoothstep(0.0, 31.0, r);
+ ALBEDO = mix(vec3(0.077,0.096,0.107),vec3(0.010,0.016,0.021),fade) * (0.52 + 0.48*smoothstep(0.04,1.7,r));
+ ROUGHNESS = 1.0;
+ SPECULAR = 0.0;
+}"
+[sub_resource type="ShaderMaterial" id="Ground"]
+shader = SubResource("Backdrop")
+
+[sub_resource type="PlaneMesh" id="Plane"]
+material = SubResource("Ground")
+size = Vector2(700, 700)
+
+[node name="GF_Apercu" type="Node3D"]
+
+[node name="Ambiance" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="GF_Birch_01" parent="." instance=ExtResource("1_tree")]
+
+[node name="Sol" type="MeshInstance3D" parent="."]
+mesh = SubResource("Plane")
+cast_shadow = 0
+
+[node name="Lumiere" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-53, -33, 0)
+light_color = Color(1, 0.914, 0.772, 1)
+light_energy = 1.39
+shadow_enabled = true
+shadow_opacity = 0.52
+directional_shadow_mode = 0
+directional_shadow_max_distance = 46.0
+
+[node name="Contrejour" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-26, 155, 0)
+light_energy = 0.48
+light_color = Color(0.85, 0.92, 1, 1)
+
+[node name="Camera" type="Camera3D" parent="."]
+projection = 1
+size = 14.67
+current = true
+position = Vector3(10.659, 13.081, 16.41)
+rotation_degrees = Vector3(-18, 33, 0)

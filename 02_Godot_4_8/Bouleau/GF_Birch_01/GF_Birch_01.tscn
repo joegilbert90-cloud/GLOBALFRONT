@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="ArrayMesh" path="res://GF_Birch_01/GF_Birch_01.res" id="1_birch"]
+
+[node name="GF_Birch_01" type="MeshInstance3D"]
+mesh = ExtResource("1_birch")
+cast_shadow = 1
+gi_mode = 0
+instance_shader_parameters/intensite = 1.0
+instance_shader_parameters/direction = Vector2(0.92, 0.38)
+instance_shader_parameters/vitesse = 1.0
+instance_shader_parameters/rafales = 1.0
+instance_shader_parameters/frequence_feuilles = 2.2
+instance_shader_parameters/phase_locale = 0.0

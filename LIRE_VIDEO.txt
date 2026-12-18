@@ -1,0 +1,1 @@
+La vidéo du bouleau est divisée en deux parties pour respecter la limite du connecteur. Lancez python RECONSTRUIRE_VIDEO.py depuis la racine du projet pour retrouver la vidéo originale. Les deux parties sont nécessaires.

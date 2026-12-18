@@ -1,0 +1,17 @@
+GLOBAL FRONT   /   FRONTIÈRE EST
+GF_Ground_01   •   Terre humide automnale   •   v1.0
+
+INTÉGRATION DANS GODOT 4.8
+Copier le dossier GF_Ground_01 à la racine du projet pour obtenir res://GF_Ground_01/.
+Assigner GF_Ground_01.tres au sol. Utiliser un cycle UV0 complet par carré de 4 m de côté,
+soit 3 cycles sur un plan de 12 m. Conserver les réglages d’import et activer ETC2/ASTC
+pour Android. Les trois textures actives utilisent des mipmaps.
+
+CARTES 2048 × 2048
+Albedo      Couleur sRGB sans éclairage directionnel.
+NormalGL    Normales tangentes +Y, sans inversion du vert.
+ORM         Données linéaires. Rouge = occlusion, vert = rugosité, bleu = métal nul.
+Sources     AO et rugosité séparées, hauteur 16 bits. Ce dossier est exclu de l’import.
+            Hauteur en mètres = (valeur / 65535 − 0,5) × 0,080.
+            Réservée au mélange futur. Aucun déplacement géométrique actif.
+

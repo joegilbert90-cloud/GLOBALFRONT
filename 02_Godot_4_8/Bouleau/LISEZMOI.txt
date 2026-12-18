@@ -1,0 +1,45 @@
+GLOBAL FRONT    /    FRONTIÈRE EST
+GF_Birch_01    •    Betula pendula    •    Godot 4.8 Mobile
+
+Voir le vent
+Ouvrir project.godot et lancer le projet (F5).
+Apercu.tscn contient la caméra, le sol neutre et les lumières du test.
+
+Intégrer le bouleau
+Copier le dossier GF_Birch_01 au complet à la racine du projet Godot.
+Instancier res://GF_Birch_01/GF_Birch_01.tscn. Le pied est à l’origine.
+Le maillage .res réunit les deux surfaces, leurs matériaux et trois
+niveaux de détail. Le shader et les textures doivent rester dans le dossier.
+Pour MultiMeshInstance3D, assigner GF_Birch_01.res au champ Mesh du MultiMesh.
+Répartir les arbres par petits secteurs pour faciliter le choix du niveau
+de détail et le masquage des groupes hors du champ de la caméra.
+
+Réglages de l’instance
+Sélectionner le nœud GF_Birch_01, puis ouvrir les paramètres de shader
+d’instance dans l’inspecteur. Les valeurs initiales sont les suivantes.
+
+  intensite              1,0        Mettre 0 pour immobiliser tout le bois et les feuilles.
+  direction              0,92 / 0,38   Direction horizontale dans les axes X et Z du monde.
+  vitesse                1,0        Multiplicateur de la vitesse du vent.
+  rafales                1,0        Mettre 0 pour garder seulement la brise.
+  frequence_feuilles     2,2        Fréquence de base du frémissement en hertz à vitesse 1.
+  phase_locale           0,0        Décalage supplémentaire en radians.
+
+Les positions et indices d’instance décalent automatiquement le mouvement.
+Le shader calcule les déformations sans script par arbre. L’animation ne
+modifie pas la géométrie enregistrée dans le GLB. Conserver UV2 en cas de
+réimportation. Le canal X encode la flexibilité, le canal Y le déphasage.
+Le canal COLOR conserve la teinte. Le feuillage utilise un atlas de quatre
+rameaux et un seuil de découpe alpha de 0,365 dans Godot.
+
+Géométrie et sources
+Hauteur hors sol de 13,31 m. Échelle de 1 unité pour 1 mètre.
+Les niveaux du maillage Godot comptent 22 325, 14 155 et 7 285 triangles.
+Le dossier 01_Modeles_3D/GF_Birch_01 contient le modèle détaillé dans Blender et au format
+GLB, avec ses cinq textures intégrées. Pour le vent et les niveaux de détail,
+utiliser la scène Godot fournie.
+Éclairage du studio Blender avec forest.exr, Greg Zaal, Poly Haven (CC0).
+
+Validation
+Test du shader sous Godot 4.8, rendu Mobile, Vulkan logiciel.
+Performances et consommation sur téléphone à mesurer.

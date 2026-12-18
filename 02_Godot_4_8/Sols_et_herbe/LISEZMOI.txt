@@ -1,0 +1,12 @@
+GLOBAL FRONT  /  FRONTIÈRE EST     •     Herbe automnale     •     Godot 4.8
+Ouvrir project.godot puis F5 pour voir le vent. Verification.tscn montre le sol seul.
+Transition.tscn mélange les deux sols. GF_Ground_01 est inclus à l’identique pour ce test.
+
+Pour intégrer uniquement les nouveautés, copier GF_Ground_02 et GF_Grass_01 sous res://.
+• Sol : assigner GF_Ground_02.tres, un cycle UV0 par 4 × 4 m. Albedo sRGB, normales +Y,
+  ORM linéaire (rouge AO, vert rugosité, bleu métal nul). Sources hors import, hauteur
+  en mètres = (valeur / 65535 − 0,5) × 0,080. Activer ETC2/ASTC pour Android.
+• Touffe : instancier GF_Grass_01.tscn ou affecter GF_Grass_01.res au mesh du MultiMesh.
+  Vent en espace monde XZ. Même interface que GF_Birch_01, via set_instance_shader_parameter
+  sur le nœud de rendu : intensite, direction, vitesse, rafales, frequence_feuilles, phase_locale.
+  Disparition de 16 à 26 m dans le matériau. Banc.gd ne sert qu’à la démonstration.

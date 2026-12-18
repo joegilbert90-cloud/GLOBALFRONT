@@ -1,0 +1,91 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Material" path="res://GF_Ground_02/GF_Ground_02.tres" id="1_earth"]
+
+[sub_resource type="Environment" id="Environment_dull"]
+background_mode = 1
+background_color = Color(0.22, 0.25, 0.29, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.89, 0.927, 0.99, 1)
+ambient_light_energy = 0.61
+tonemap_mode = 0
+
+[sub_resource type="PlaneMesh" id="Tile4m"]
+material = ExtResource("1_earth")
+size = Vector2(4, 4)
+
+[node name="Controle" type="Node3D"]
+
+[node name="Ciel" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_dull")
+
+[node name="Jour" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-37, -58, 0)
+light_color = Color(0.975, 0.977, 1.0, 1)
+light_energy = 1.65
+light_angular_distance = 11.0
+
+[node name="Sol" type="Node3D" parent="."]
+
+[node name="Dalle_1_1" type="MeshInstance3D" parent="Sol"]
+position = Vector3(-4, 0, -4)
+cast_shadow = 0
+mesh = SubResource("Tile4m")
+
+[node name="Dalle_1_2" type="MeshInstance3D" parent="Sol"]
+position = Vector3(0, 0, -4)
+cast_shadow = 0
+mesh = SubResource("Tile4m")
+
+[node name="Dalle_1_3" type="MeshInstance3D" parent="Sol"]
+position = Vector3(4, 0, -4)
+cast_shadow = 0
+mesh = SubResource("Tile4m")
+
+[node name="Dalle_2_1" type="MeshInstance3D" parent="Sol"]
+position = Vector3(-4, 0, 0)
+cast_shadow = 0
+mesh = SubResource("Tile4m")
+
+[node name="Dalle_2_2" type="MeshInstance3D" parent="Sol"]
+position = Vector3(0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("Tile4m")
+
+[node name="Dalle_2_3" type="MeshInstance3D" parent="Sol"]
+position = Vector3(4, 0, 0)
+cast_shadow = 0
+mesh = SubResource("Tile4m")
+
+[node name="Dalle_3_1" type="MeshInstance3D" parent="Sol"]
+position = Vector3(-4, 0, 4)
+cast_shadow = 0
+mesh = SubResource("Tile4m")
+
+[node name="Dalle_3_2" type="MeshInstance3D" parent="Sol"]
+position = Vector3(0, 0, 4)
+cast_shadow = 0
+mesh = SubResource("Tile4m")
+
+[node name="Dalle_3_3" type="MeshInstance3D" parent="Sol"]
+position = Vector3(4, 0, 4)
+cast_shadow = 0
+mesh = SubResource("Tile4m")
+
+[node name="Rapprochee" type="Camera3D" parent="."]
+position = Vector3(0.62, 0.92, 1.1)
+rotation_degrees = Vector3(-44, 19, 0)
+fov = 38.0
+current = true
+
+[node name="RTS" type="Camera3D" parent="."]
+position = Vector3(8.660254, 8.660254, 8.660254)
+rotation_degrees = Vector3(-35.26439, 45, 0)
+projection = 1
+size = 5.25
+
+[node name="Raccords" type="Camera3D" parent="."]
+position = Vector3(0, 15, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+projection = 1
+size = 12.0
