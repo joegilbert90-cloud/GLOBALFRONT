@@ -1,0 +1,20 @@
+GLOBAL FRONT   /   FRONTIÈRE EST
+Bibliothèque 3D   •   17 décembre 2026
+
+01_Modeles_3D
+Chaque dossier contient le fichier Blender modifiable, le GLB prêt à importer et les textures séparées.
+GF_Maison_01   Maison rurale
+GF_Tank_01     Char avec châssis, tourelle et canon séparés
+GF_Birch_01    Bouleau automnal
+Les textures sont aussi intégrées aux modèles. L’éclairage de studio utilise forest.exr de Greg Zaal, Poly Haven, CC0.
+
+02_Godot_4_8
+Ouvrir le fichier project.godot du dossier choisi et appuyer sur F5.
+Bouleau          Arbre avec son shader de vent et ses niveaux de détail.
+Sols_et_herbe    Terre humide, sol herbeux, touffe animée et mélange des deux sols.
+Les sols et la touffe ont été créés directement pour Godot. Le vent est fourni dans les shaders Godot.
+
+03_Apercus
+Rendus, captures, vidéos du vent et compte rendu de la maison.
+
+Les fichiers finaux sont regroupés ici sans les essais intermédiaires ni les caches d’import.
